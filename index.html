@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tugas 3 Rado aditiya</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#790848;
+  overflow-x:hidden;
+  color:white;
+}
+
+.dark{
+  background:#060606;
+  color:rgb(246, 244, 244);
+}
+
+/* tombol */
+button{
+    padding:12px 25px;
+    font-size:24px;
+    border:none;
+    border-radius:8px;
+    background:#181818;
+    color:rgb(252, 251, 251);
+    cursor:pointer;
+}
+
+/* background popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(13, 13, 13, 0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+/* isi popup */
+.popup-content{
+    background:rgb(255, 255, 255);
+    color:black;
+    padding:10px;
+    width:550px;
+    border-radius:20px;
+    text-align:center;
+    animation: muncul 0.4s ease;
+}
+
+/* animasi */
+@keyframes muncul{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* tombol close */
+.close{
+    float:right;
+    font-size:20px;
+    cursor:pointer;
+}
+/* LOADER */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#0f2027;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.loader-circle{
+  width:80px;
+  height:80px;
+  border:6px solid #101010;
+  border-top:6px solid #faf9f9;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* PARTICLE BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+header h1{
+  font-size:45px;
+}
+
+.cursor{
+  display:inline-block;
+  width:3px;
+  background:rgb(248, 246, 246);
+  animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px;
+  backdrop-filter:blur(10px);
+  background:rgba(247, 182, 232, 0.5);
+  text-align:center;
+  z-index:1000;
+}
+
+nav a{
+  margin:0 15px;
+  color:rgb(250, 250, 250);
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ff00d0;
+}
+
+/* SECTION */
+section{
+  padding:100px 10%;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(255, 76, 210, 0.95);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(252, 250, 250, 0.5);
+  margin-bottom:30px;
+  transition:0.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(8deg) rotateX(5deg) scale(1.05);
+}
+
+/* CODE */
+pre{
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  overflow-x:auto;
+  color:#fafafa;
+}
+
+/* DARK MODE BUTTON */
+.toggle{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 18px;
+  border:none;
+  border-radius:30px;
+  background:#ff00c8;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#f9f6f6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="loader-circle"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="#Materi">Materi</a>
+  <a href="#Jenis">Jenis</a>
+  <a href="#penjelasan">penjelasan</a>
+  <a href="#praktik">praktik</a>
+  <a href="#Ringkasan">Ringkasan</a>
+  <a href="#Latihan">Latihan</a>
+</nav>
+
+<header>
+  <h1 id="typing"></h1><span class="cursor"></span>
+  <p>Nama: Rado Aditiya</p> 
+    <div>
+      </div>
+      <p>Nim: 251410012 </p>
+</header>
+
+<section id="Materi">
+  <div class="card">
+    <h2>Object Oriented Programming (OOP)</h2>
+    <p>OOP adalah paradigma yang berfokus pada penggunaan "object" untuk mempresentasikan data dan perilaku. Alih alih memandang program sebagai serangkaian instruksi prosedural,oop memandang sebagai kumpulan objek yang saling berinteraksi.</p>
+  </div>
+</section>
+
+<section id="jenis">
+    <div class="card">
+        <h2> Jenis-jenis Constructor di Dart </h2>
+        <p>1. Default Constructor: ClassName()
+            <div>2.Named Constructor: ClassName.nama()</div>
+            <div>3.Parameterized Constructor: ClassName(this.param)</div>
+            <div>4.Constant Constructor: const ClassName()</div>
+            <div>5.Factory Constructor: (akan dibahas di sesi lanjut)</div>
+        </p>
+    </div>
+</section>
+
+<section id="penjelasan">
+  <div class="card">
+    <h2>1.Named constructor</h2>
+    <div>Named Constructor digunakan untuk membuat beberapa cara pembuatan objek dalam satu class.</div>
+    <div>contoh:</div>
+    <button onclick="bukaApp('popup1')">Run Code</button>
+    <div id="popup1" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup1')">✖</span>
+
+    <iframe src="https://dartpad.dev/6ab5e15fe601b63d9b5b11f6647f7170"
+    width="100%" height="400"></iframe>
+  </div>
+  </div>
+    <code><pre>
+  // Nama   :Rado Aditiya
+  // Nim    :251410012
+  // Kelas  :SI2A 
+  
+  
+  class Mahasiswa {
+  String nama;
+  int umur;
+
+  // Constructor utama
+  Mahasiswa(this.nama, this.umur);
+
+  // Named Constructor
+  // The non-nullable field 'umur' must be initialized before the constructor body runs.
+  // This is done using an initializer list ': umur = 18'
+  Mahasiswa.tanpaUmur(this.nama) : umur = 18;
+
+  // Method untuk menampilkan data
+  void tampilkanData() {
+    print("Nama: $nama"); // Changed to display nama, as per variable name.
+    print("Umur: $umur"); // Changed to display umur, as per variable name.
+  }
+}
+
+void main() {
+  // menggunakan constructor biasa
+  Mahasiswa m1 = Mahasiswa("Rado", 20);
+
+  // menggunakan named constructor
+  Mahasiswa m2 = Mahasiswa.tanpaUmur("Budi");
+
+  m1.tampilkanData();
+  print("-------------");
+  m2.tampilkanData();
+}
+    </pre></code>
+</section>
+
+<section id="penjelasan">
+  <div class="card">
+    <h2>2.Constant Constructor</h2>
+    <div>Constant constructor adalah constructor yang digunakan untuk membuat objek yang nilainya tetap (konstan) dan tidak bisa diubah setelah dibuat.
+Dalam Dart, constant constructor digunakan bersama dengan keyword const.
+
+Syarat menggunakan constant constructor:
+
+Semua atribut harus final.
+
+Constructor menggunakan keyword const.
+</div>
+    <div>contoh:</div>
+    <button onclick="bukaApp('popup2')">Run Code</button>
+    <div id="popup2" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup2')">✖</span>
+
+    <iframe src="https://dartpad.dev/aad11227dccedeab3243442bd27abfdc"
+    width="100%" height="400"></iframe>
+  </div>
+</div>
+    <code><pre>
+      // Nama   :Rado Aditiya 
+      // Nim    :251410012
+      // Kelas  :SI2A 
+      
+      
+      class Mahasiswa {
+  final String nama;
+  final int umur;
+
+  const Mahasiswa(this.nama, this.umur);
+
+  void tampilkanData() {
+    print("Nama: $nama");
+    print("Umur: $umur");
+  }
+}
+
+void main() {
+  const Mahasiswa m1 = Mahasiswa("Rado", 20);
+
+  m1.tampilkanData();
+}
+</pre></code>
+</section>
+
+<section id="penjelasan">
+  <div class="card">
+<h2>3.Constructor dengan Initializer List</h2>
+<div>Constructor dengan Initializer List adalah constructor yang menggunakan tanda : untuk menginisialisasi variabel final atau melakukan perhitungan nilai sebelum constructor dijalankan.</div>
+<div>contoh:</div>
+    <button onclick="bukaApp('popup3')">Run Code</button>
+    <div id="popup3" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup3')">✖</span>
+
+    <iframe src="https://dartpad.dev/6fd51cf29fedfcfb33a9cf9cdde497c6"
+    width="100%" height="400"></iframe>
+  </div>
+</div>
+<code><pre>
+  // Nama  :Rado Aditiya 
+  //Nim    :251410012
+  // Kelas :Si2A 
+  
+  
+  class PersegiPanjang {
+  int panjang;
+  int lebar;
+  int luas;
+
+  // Constructor dengan initializer list
+  PersegiPanjang(this.panjang, this.lebar)
+      : luas = panjang * lebar;
+
+  void tampilkan() {
+    print("Panjang: $panjang");
+    print("Lebar: $lebar");
+    print("Luas: $luas");
+  }
+}
+
+void main() {
+  var p = PersegiPanjang(5, 3);
+  p.tampilkan();
+}
+</pre></code>
+</section>
+
+<section id="penjelasan">
+  <div class="card">
+<h2>4.Public vs Private di Dart</h2>
+<div>Public berarti data atau method dapat diakses dari mana saja, baik dari dalam class maupun dari luar class.</div>
+<div>contoh:</div>
+    <button onclick="bukaApp('popup4')">Run Code</button>
+    <div id="popup4" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup4')">✖</span>
+
+    <iframe src="https://dartpad.dev/47edd5da60ef11374b2743531984f0a6"
+    width="100%" height="400"></iframe>
+  </div>
+</div>
+<code><pre>
+  // Nama   :Rado Aditiya 
+  // Nim    :251410014
+  // Kelas  :SI2A
+  
+  
+  class Mahasiswa {
+  String _nama; // private
+
+  Mahasiswa(this._nama);
+
+  void tampilkanNama() { // public method
+    print("Nama: $_nama");
+  }
+}
+
+void main() {
+  var mhs = Mahasiswa("Rado");
+  mhs.tampilkanNama();
+}
+
+</pre></code>
+</section>
+
+<section id="penjelasan">
+  <div class="card">
+<h2>5.Getter – Mengakses Data Private</h2>
+<div>Getter adalah metode yang digunakan untuk mengakses atau membaca variabel private tanpa mengubahnya secara langsung, sehingga data tetap aman dan terkontrol dalam sebuah class.</div>
+<div>contoh:</div>
+    <button onclick="bukaApp('popup5')">Run Code</button>
+    <div id="popup5" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup5')">✖</span>
+
+    <iframe src="https://dartpad.dev/8dc134b9b39c0ef9faaf570ffaec3d5f"
+    width="100%" height="400"></iframe>
+  </div>
+</div>
+<code><pre>
+  // Nama   :Rado Aditiya 
+  // Nim    :251410012
+  // Kelas  :SI2A
+  
+  
+  class Mahasiswa {
+  String _nama = "Rado"; // private
+
+  // Getter
+  String get nama {
+    return _nama;
+  }
+}
+
+void main() {
+  var mhs = Mahasiswa();
+
+  print(mhs.nama); // mengakses lewat getter
+}
+</pre></code>
+  </div>
+</section>
+
+<section id="praktik">
+  <div class="card">
+    <div>praktik 1</div>
+    <h2>1.Multiple Constructor</h2>
+    <button onclick="bukaApp('popup6')">Run Code</button>
+    <div id="popup6" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup6')">✖</span>
+
+    <iframe src="https://dartpad.dev/546adca7e0bbf41a2ab5132acb4ac487"
+    width="100%" height="400"></iframe>
+
+  </div>
+</div>
+<code><pre>
+    // Nama  : Rado Aditiya
+    // Nim   : 251410012
+    // Kelas : Si2A
+    
+    
+    class Mahasiswa {
+  String? nama;
+  int? umur;
+  String? jurusan;
+
+  // 1. Default Constructor
+  Mahasiswa(this.nama, this.umur, this.jurusan);
+
+  // 2. Named Constructor dari Map
+  Mahasiswa.dariMap(Map<String, dynamic> data) {
+    nama = data['nama'];
+    umur = data['umur'];
+    jurusan = data['jurusan'];
+  }
+
+  // 3. Named Constructor tanpa nama
+  Mahasiswa.tanpaNama(int umur, String jurusan) {
+    this.nama = "Tanpa Nama";
+    this.umur = umur;
+    this.jurusan = jurusan;
+  }
+
+  void tampilkanData() {
+    print("Nama: $nama");
+    print("Umur: $umur");
+    print("Jurusan: $jurusan");
+    print("-------------------");
+  }
+}
+
+void main() {
+  // Objek menggunakan default constructor
+  Mahasiswa mhs1 = Mahasiswa("Aditiya", 20, "Informatika");
+
+  // Objek menggunakan constructor dari Map
+  Mahasiswa mhs2 = Mahasiswa.dariMap({
+    "nama": "Rado",
+    "umur": 21,
+    "jurusan": "Sistem Informasi"
+  });
+
+  // Objek menggunakan constructor tanpa nama
+  Mahasiswa mhs3 = Mahasiswa.tanpaNama(19, "Teknik Komputer");
+
+  // Menampilkan data
+  mhs1.tampilkanData();
+  mhs2.tampilkanData();
+  mhs3.tampilkanData();
+}
+    </code></pre>
+  </div>
+</section>
+
+<section id="Praktik">
+  <div class="card">
+    <div>praktik 2</div>
+    <h2>2.Enkapsulasi Lengkap</h2>
+    <button onclick="bukaApp('popup7')">Run Code</button>
+    <div id="popup7" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup7')">✖</span>
+
+    <iframe src="https://dartpad.dev/02c5c8a901431fbb4cc1e7865a869ed2"
+    width="100%" height="400"></iframe>
+
+  </div>
+</div>
+    <code><pre>
+      // Nama  : Rado Aditiya
+      // NIm   : 251410012
+      // Kelas : Si2A
+      
+      
+      class User {
+  // Field private
+  String _username = "";
+  String _password = "";
+  String _email = "";
+
+  // Getter
+  String get username => _username;
+  String get password => _password;
+  String get email => _email;
+
+  // Setter dengan validasi
+  set username(String value) {
+    if (value.length >= 5) {
+      _username = value;
+    } else {
+      print("Username harus minimal 5 karakter");
+    }
+  }
+
+  set password(String value) {
+    if (value.length >= 8) {
+      _password = value;
+    } else {
+      print("Password harus minimal 8 karakter");
+    }
+  }
+
+  set email(String value) {
+    if (value.contains("@")) {
+      _email = value;
+    } else {
+      print("Email harus mengandung '@'");
+    }
+  }
+}
+
+void main() {
+  // Membuat objek
+  User user1 = User();
+
+  // Mengisi data menggunakan setter
+  user1.username = "aditiya";
+  user1.password = "password123";
+  user1.email = "adit@gmail.com";
+
+  // Menampilkan data menggunakan getter
+  print("Username: ${user1.username}");
+  print("Password: ${user1.password}");
+  print("Email: ${user1.email}");
+
+  // Mencoba modifikasi data yang salah
+  user1.username = "adi";
+  user1.password = "123";
+  user1.email = "aditgmail.com";
+}
+    </code></pre>
+  </div>
+</section>
+
+<section id="Ringkasan">
+  <div class="card">
+    <h2>Ringkasan</h2>
+    <p>1. Dart memiliki berbagai jenis constructor.
+       <div>2. Enkapsulasi melindungi data dengan private field.</div>
+       <div>3. Getter & setter memberikan kontrol akses yang aman.</div>
+</p>
+  </div>
+</section>
+
+<section id="Latihan">
+  <div class="card">
+    <h2>Latihan</h2>
+    <button onclick="bukaApp('popup8')">Run Code</button>
+    <div id="popup8" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="tutupApp('popup8')">✖</span>
+
+    <iframe src="https://dartpad.dev/f99bc7e82bbbb8562624e4ecc1e7ddf8"
+    width="100%" height="400"></iframe>
+
+  </div>
+</div>
+ <code><pre>
+      // Nama  : Rado Aditiya
+      // Nim   : 251410012
+      // Kelas : Si2A
+      
+      
+      class RekeningBank {
+  String _nomorRekening;
+  double _saldo;
+
+  // Constructor
+  RekeningBank(this._nomorRekening, this._saldo);
+
+  // Method deposit
+  void deposit(double jumlah) {
+    if (jumlah > 0) {
+      _saldo += jumlah;
+      print("Deposit berhasil. Saldo sekarang: $_saldo");
+    } else {
+      print("Jumlah deposit tidak valid");
+    }
+  }
+
+  // Method tarik
+  void tarik(double jumlah) {
+    if (jumlah <= 0) {
+      print("Jumlah penarikan tidak valid");
+    } else if (jumlah > _saldo) {
+      print("Saldo tidak cukup");
+    } else {
+      _saldo -= jumlah;
+      print("Penarikan berhasil. Saldo sekarang: $_saldo");
+    }
+  }
+
+  // Method cekSaldo
+  double cekSaldo() {
+    return _saldo;
+  }
+}
+
+void main() {
+  // Simulasi transaksi
+  RekeningBank rekening = RekeningBank("123456789", 1000);
+
+  print("Saldo awal: ${rekening.cekSaldo()}");
+
+  rekening.deposit(500);
+  rekening.tarik(300);
+  rekening.tarik(1500); // contoh jika saldo tidak cukup
+
+  print("Saldo akhir: ${rekening.cekSaldo()}");
+}
+    </code></pre>
+    
+</section>
+
+<footer>
+  &copy; 2026 Tugas OOP Dart
+</footer>
+
+<button class="toggle" onclick="toggleDark()">🌙 Dark Mode</button>
+
+<script>
+// LOADER
+window.onload = function(){
+  document.getElementById("loader").style.display="none";
+}
+
+// TYPING EFFECT
+const text="SESI 2: Konstruktor dan Enkapsulasi";
+let i=0;
+function typing(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typing,50);
+  }
+}
+typing();
+
+// SCROLL REVEAL
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll("section").forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+
+// DARK MODE
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+// PARTICLE BACKGROUND
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*3+1,
+    dx:Math.random()-0.5,
+    dy:Math.random()-0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00f2ff";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;
+    p.y+=p.dy;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+function bukaApp(id){
+document.getElementById(id).style.display="flex";
+}
+
+function tutupApp(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+</body>
+</html>
